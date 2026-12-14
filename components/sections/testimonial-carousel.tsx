@@ -1,58 +1,74 @@
 "use client";
-
-import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Linkedin, Quote } from "lucide-react";
+import { useState, useEffect } from "react";
+import { ChevronLeft, ChevronRight, Linkedin, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
-import { profile, type Locale } from "@/lib/content";
+import { profile, type PortfolioContent } from "@/lib/content";
 
-type Testimonial = { quote: string; author: string; role: string };
-
-export function TestimonialCarousel({ testimonials, locale }: { testimonials: Testimonial[]; locale: Locale }) {
+export function TestimonialCarousel({
+  testimonials,
+  labels,
+}: {
+  testimonials: PortfolioContent["quotes"];
+  labels: PortfolioContent["carousel"];
+}) {
   const [active, setActive] = useState(0);
+  const [hover, setHover] = useState(false);
+  const [focus, setFocus] = useState(false);
   const [paused, setPaused] = useState(false);
-  const reduceMotion = useReducedMotion();
-
+  const reduce = useReducedMotion();
+  const running = !paused && !hover && !focus && !reduce;
+  const count = testimonials.length;
   useEffect(() => {
-    if (paused || reduceMotion) return;
-    const timer = window.setInterval(() => setActive((current) => (current + 1) % testimonials.length), 6500);
-    return () => window.clearInterval(timer);
-  }, [paused, reduceMotion, testimonials.length]);
-
-  const current = testimonials[active];
-  const previous = () => setActive((index) => (index === 0 ? testimonials.length - 1 : index - 1));
-  const next = () => setActive((index) => (index + 1) % testimonials.length);
-
+    if (!running) return;
+    const timer = setInterval(() => setActive((i) => (i + 1) % count), 8000);
+    return () => clearInterval(timer);
+  }, [running, count]);
   return (
     <div
-      className="testimonial-carousel"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
+      className="carousel"
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      onFocusCapture={() => setFocus(true)}
+      onBlurCapture={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setFocus(false);
+      }}
     >
-      <div className="testimonial-toolbar">
+      <div className="toolbar">
         <a href={profile.linkedin} target="_blank" rel="noreferrer">
-          <Linkedin aria-hidden="true" />
-          {locale === "pt" ? "Recomendações no LinkedIn" : "LinkedIn recommendations"}
+          <Linkedin />
+          LinkedIn
         </a>
-        <div className="testimonial-controls">
-          <span>{String(active + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}</span>
-          <button type="button" onClick={previous} aria-label={locale === "pt" ? "Recomendação anterior" : "Previous recommendation"}><ChevronLeft aria-hidden="true" /></button>
-          <button type="button" onClick={next} aria-label={locale === "pt" ? "Próxima recomendação" : "Next recommendation"}><ChevronRight aria-hidden="true" /></button>
+        <div>
+          <button
+            className="rotation"
+            onClick={() => setPaused(!paused)}
+            aria-label={paused ? labels.play : labels.pause}
+          >
+            {paused ? <Play /> : <Pause />}
+          </button>
+          <button onClick={() => setActive((active + count - 1) % count)} aria-label={labels.previous}>
+            <ChevronLeft />
+          </button>
+          <button onClick={() => setActive((active + 1) % count)} aria-label={labels.next}>
+            <ChevronRight />
+          </button>
         </div>
       </div>
-
-      <div className="testimonial-stage" key={`${current.author}-${active}`} aria-live="polite">
-        <Quote aria-hidden="true" />
-        <blockquote>“{current.quote}”</blockquote>
-        <div className="testimonial-author"><strong>{current.author}</strong><span>{current.role}</span></div>
+      <div className="slides" aria-live={running ? "off" : "polite"}>
+        {testimonials.map((q, i) => (
+          <figure key={q.author} data-active={active === i}>
+            <blockquote>“{q.quote}”</blockquote>
+            <figcaption>
+              <strong>{q.author}</strong>
+              {q.role}
+            </figcaption>
+          </figure>
+        ))}
       </div>
-
-      <div className="testimonial-tabs" aria-label={locale === "pt" ? "Selecionar recomendação" : "Select recommendation"}>
-        {testimonials.map((testimonial, index) => (
-          <button key={testimonial.author} type="button" onClick={() => setActive(index)} aria-pressed={index === active}>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-            <strong>{testimonial.author}</strong>
+      <div className="tabs" role="group" aria-label={labels.select}>
+        {testimonials.map((q, i) => (
+          <button key={q.author} onClick={() => setActive(i)} aria-pressed={active === i}>
+            {q.author}
           </button>
         ))}
       </div>

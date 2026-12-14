@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const path = `/${locale}/`;
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: path,

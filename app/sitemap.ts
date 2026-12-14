@@ -4,7 +4,7 @@ import { siteUrl } from "@/lib/utils";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-08-19");
+  const lastModified = new Date("2026-12-14");
 
   return [
     {
@@ -14,13 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1
     },
     {
-      url: `${siteUrl}/pt`,
+      url: `${siteUrl}/pt/`,
       lastModified,
       changeFrequency: "monthly",
       priority: 1
     },
     {
-      url: `${siteUrl}/en`,
+      url: `${siteUrl}/en/`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9

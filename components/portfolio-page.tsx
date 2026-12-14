@@ -1,201 +1,281 @@
-import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowDown,
+  ArrowRight,
   ArrowUpRight,
-  Check,
+  Boxes,
+  BrainCircuit,
+  CheckCheck,
+  Cloud,
+  CodeXml,
+  FileDown,
+  GitBranch,
+  GitCommitHorizontal,
+  Github,
   Linkedin,
+  ListChecks,
   Mail,
-  MapPin,
-  MoveDown
+  MonitorCheck,
+  ScanSearch,
+  Server,
+  ShieldCheck,
+  TriangleAlert,
+  Wrench,
 } from "lucide-react";
-import { FadeIn } from "@/components/common/motion";
+import { MobileMenu, CopyEmail } from "@/components/common/actions";
 import { TestimonialCarousel } from "@/components/sections/testimonial-carousel";
-import { content, profile, type Locale } from "@/lib/content";
+import { content, profile, stack, type Locale, type PortfolioContent } from "@/lib/content";
+
+const icons = {
+  sandbox: [CodeXml, Boxes, ShieldCheck],
+  pipeline: [GitCommitHorizontal, GitBranch, Cloud],
+  diagnosis: [TriangleAlert, ScanSearch, Wrench],
+  automation: [ListChecks, BrainCircuit, CheckCheck],
+};
+
+function Flow({ item }: { item: PortfolioContent["cases"][number] }) {
+  return (
+    <ol className="flow">
+      {item.steps.map((label, index) => {
+        const Icon = icons[item.id][index];
+        return (
+          <li key={label}>
+            <Icon aria-hidden />
+            {label}
+            {index < 2 && <ArrowRight aria-hidden />}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function Social() {
+  return (
+    <>
+      <a href={profile.linkedin} target="_blank" rel="noreferrer">
+        <Linkedin aria-hidden />
+        LinkedIn
+      </a>
+      <a href={profile.github} target="_blank" rel="noreferrer">
+        <Github aria-hidden />
+        GitHub
+      </a>
+    </>
+  );
+}
 
 export function PortfolioPage({ locale }: { locale: Locale }) {
   const t = content[locale];
-  const otherLocale: Locale = locale === "pt" ? "en" : "pt";
-
+  const other = locale === "pt" ? "en" : "pt";
+  const navigation = (
+    <nav aria-label={t.navigation}>
+      {t.nav.map((n) => (
+        <a key={n.href} href={n.href}>
+          {n.label}
+        </a>
+      ))}
+    </nav>
+  );
+  const resume = (
+    <a href={`/thiago-zardo-${locale}.pdf`}>
+      <FileDown aria-hidden />
+      {t.resume}
+    </a>
+  );
   return (
     <>
-      <a className="skip-link" href="#main">{locale === "pt" ? "Pular para o conteúdo" : "Skip to content"}</a>
-      <header className="masthead">
-        <div className="shell masthead-inner">
-          <Link href={`/${locale}`} className="wordmark" aria-label={`${profile.name} — home`}>
-            <span>TZ</span>
-            <span className="wordmark-name">{profile.name}</span>
-          </Link>
-          <nav className="primary-nav" aria-label={locale === "pt" ? "Navegação principal" : "Primary navigation"}>
-            {t.nav.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
-          </nav>
-          <div className="header-actions">
-            <Link className="locale-switch" href={`/${otherLocale}`} hrefLang={otherLocale} aria-label={locale === "pt" ? "View in English" : "Ver em português"}>
-              <span aria-current="page">{locale.toUpperCase()}</span>
-              <span aria-hidden="true">/</span>
-              <strong>{otherLocale.toUpperCase()}</strong>
-            </Link>
-            <a className="icon-link" href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-              <Linkedin aria-hidden="true" />
+      <a className="skip" href="#main">
+        {t.skip}
+      </a>
+      <header lang={locale}>
+        <div className="shell bar">
+          <a href="#main" className="brand">
+            <span>TZ</span>Thiago Zardo
+          </a>
+          {navigation}
+          <div className="tools">
+            <a className="language" href={`/${other}/`} hrefLang={other}>
+              <span aria-current="page">{locale.toUpperCase()}</span> / {other.toUpperCase()}
+              <span className="sr-only"> — {t.language}</span>
             </a>
+            <a className="quick" href="#contact">
+              {t.nav.at(-1)?.label}
+            </a>
+            <MobileMenu label={t.navigation}>
+              {navigation}
+              <Social />
+              {resume}
+            </MobileMenu>
           </div>
         </div>
       </header>
-
-      <main id="main">
+      <main id="main" lang={locale}>
         <section className="hero shell">
-          <FadeIn className="hero-copy">
-            <p className="eyebrow"><span className="status-dot" />{t.hero.eyebrow}</p>
-            <p className="hero-role">{profile.name} <span>/</span> {t.hero.role}</p>
-            <h1>{t.hero.title}</h1>
-            <p className="hero-summary">{t.hero.summary}</p>
-            <div className="button-row">
-              <a className="button button-primary" href="#experience">{t.hero.primaryCta}<ArrowDown aria-hidden="true" /></a>
-              <a className="button button-secondary" href="#work">{t.hero.secondaryCta}</a>
+          <div>
+            <p className="location">{t.hero.location}</p>
+            <h1>{profile.name}</h1>
+            <p className="role">Software Engineer</p>
+            <p className="areas">Full Stack · Backend · Cloud &amp; DevOps</p>
+            <p className="summary">{t.hero.summary}</p>
+            <div className="actions">
+              <a className="primary" href="#experience">
+                {t.hero.experience}
+                <ArrowDown />
+              </a>
+              <a className="secondary" href="#work">
+                {t.hero.work}
+              </a>
             </div>
-            <p className="availability"><MapPin aria-hidden="true" />{t.hero.availability}</p>
-          </FadeIn>
-
-          <FadeIn className="range-card" delay={0.1}>
-            <div className="range-head"><span>{t.hero.rangeLabel}</span><span>01—06</span></div>
-            <ol>
-              {t.hero.range.map((item, index) => (
-                <li key={item}><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong>{index < t.hero.range.length - 1 && <MoveDown aria-hidden="true" />}</li>
-              ))}
-            </ol>
-            <p>{t.hero.rangeNote}</p>
-          </FadeIn>
-        </section>
-
-        <section className="profile-section section shell" aria-labelledby="profile-title">
-          <FadeIn className="section-kicker"><p className="eyebrow">{t.summary.eyebrow}</p><span>01</span></FadeIn>
-          <FadeIn className="profile-content">
-            <h2 id="profile-title">{t.summary.title}</h2>
-            <div>
-              <p className="lead">{t.summary.body}</p>
-              <ul className="principles">{t.summary.principles.map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}</ul>
+            <div className="social">
+              <Social />
+              <a href={`mailto:${profile.email}`}>
+                <Mail />
+                E-mail
+              </a>
+              {resume}
             </div>
-          </FadeIn>
-        </section>
-
-        <section id="experience" className="section experience-section" aria-labelledby="experience-title">
-          <div className="shell">
-            <FadeIn className="section-kicker section-kicker-light"><p className="eyebrow">{t.experience.eyebrow}</p><span>02</span></FadeIn>
-            <FadeIn className="current-focus">
-              <div>
-                <p className="current-focus-label">{locale === "pt" ? "Foco atual" : "Current focus"}</p>
-                <h2 id="experience-title">{t.experience.title}</h2>
-              </div>
-              <div className="current-focus-copy">
-                <p>{t.experience.body}</p>
-                <ul>
-                  {t.experience.responsibilities.slice(0, 4).map((item) => <li key={item}><Check aria-hidden="true" />{item}</li>)}
-                </ul>
-              </div>
-            </FadeIn>
-            <FadeIn className="career-history">
-              <div className="career-history-heading">
-                <p className="eyebrow">{locale === "pt" ? "Trajetória" : "Career"}</p>
-                <h3>{t.experience.journeyTitle}</h3>
-                <p>{t.experience.journeyIntro}</p>
-              </div>
-              <div className="company-list">
-                {t.experience.companies.map((company, index) => (
-                  <article className="company-entry" key={company.name}>
-                    <div className="company-index">{String(index + 1).padStart(2, "0")}</div>
-                    <div className="company-name">
-                      <h4>{company.name}</h4>
-                      <p>{company.scope}</p>
-                    </div>
-                    <div className="company-description">
-                      <p>{company.context}</p>
-                      <p>{company.contribution}</p>
-                      <div className="company-technologies">
-                        {company.technologies.map((technology) => <span key={technology}>{technology}</span>)}
-                      </div>
-                    </div>
-                    <a href={company.website} target="_blank" rel="noreferrer" aria-label={`${company.name} website`}>
-                      <ArrowUpRight aria-hidden="true" />
-                    </a>
-                  </article>
-                ))}
-              </div>
-            </FadeIn>
           </div>
+          <aside>
+            <p className="label">{t.hero.featured}</p>
+            <h2>{t.hero.title}</h2>
+            <p>{t.hero.detail}</p>
+            <Flow item={t.cases[0]} />
+            <a href="#sandbox">
+              {t.hero.link}
+              <ArrowDown />
+            </a>
+          </aside>
         </section>
-
-        <section id="work" className="section shell" aria-labelledby="work-title">
-          <FadeIn className="section-kicker"><p className="eyebrow">{t.cases.eyebrow}</p><span>03</span></FadeIn>
-          <FadeIn className="section-heading">
-            <h2 id="work-title">{t.cases.title}</h2><p>{t.cases.intro}</p>
-          </FadeIn>
-          <div className="case-list">
-            {t.cases.items.map((item, caseIndex) => (
-              <FadeIn className="case-study" key={item.number} delay={caseIndex * 0.04}>
-                <div className="case-title"><span>{item.number}</span><div><p>{item.label}</p><h3>{item.title}</h3></div></div>
-                <dl className="case-details">
-                  {[item.problem, item.ownership, item.impact].map((value, index) => <div key={t.cases.labels[index]}><dt>{t.cases.labels[index]}</dt><dd>{value}</dd></div>)}
-                </dl>
-                <div className="tag-row">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-              </FadeIn>
+        <section id="experience" className="dark">
+          <div className="shell section">
+            <h2>{t.experience}</h2>
+            {t.companies.map((c) => (
+              <article key={c.name} className="company">
+                <div>
+                  <h3>
+                    {c.website ? (
+                      <a href={c.website} target="_blank" rel="noreferrer">
+                        <Image src={`/marks/${c.mark}.png`} width={36} height={36} alt="" />
+                        {c.name}
+                        <ArrowUpRight />
+                      </a>
+                    ) : (
+                      <>
+                        <Server aria-hidden />
+                        {c.name}
+                      </>
+                    )}
+                  </h3>
+                  {c.roles.map((role) => (
+                    <p key={role}>{role}</p>
+                  ))}
+                </div>
+                <div>
+                  <ul>
+                    {c.contributions.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                  <p className="tech">{c.technologies.join(" · ")}</p>
+                </div>
+              </article>
             ))}
           </div>
         </section>
-
-        <section className="section troubleshooting-section" aria-labelledby="troubleshooting-title">
-          <div className="shell">
-            <FadeIn className="section-kicker section-kicker-light"><p className="eyebrow">{t.troubleshooting.eyebrow}</p><span>04</span></FadeIn>
-            <FadeIn className="troubleshooting-copy"><h2 id="troubleshooting-title">{t.troubleshooting.title}</h2><p>{t.troubleshooting.body}</p></FadeIn>
-            <FadeIn className="trace-panel">
-              <div className="trace-panel-head"><span>{t.troubleshooting.traceLabel}</span><span>01 → 06</span></div>
-              <ol className="system-chain">
-                {t.troubleshooting.chain.map((item, index) => (
-                  <li key={item}>
-                    <span className="trace-number">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="trace-node" aria-hidden="true" />
-                    <strong>{item}</strong>
-                    <small>{t.troubleshooting.signals[index]}</small>
-                  </li>
-                ))}
-              </ol>
-              <div className="investigation-phases">
-                {t.troubleshooting.phases.map((phase, index) => (
-                  <div key={phase.title}><span>0{index + 1}</span><div><strong>{phase.title}</strong><p>{phase.description}</p></div></div>
-                ))}
+        <section id="work" className="shell section">
+          <h2>{t.work}</h2>
+          {t.cases.map((item) => (
+            <article key={item.id} id={item.id} className="case">
+              <div>
+                <h3>{item.title}</h3>
+                <Flow item={item} />
               </div>
-              <p className="chain-note">{t.troubleshooting.note}</p>
-            </FadeIn>
-          </div>
+              <dl>
+                {[item.problem, item.action, item.result].map((v, i) => (
+                  <div key={v}>
+                    <dt>{t.labels[i]}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
         </section>
-
-        <section id="capabilities" className="section shell" aria-labelledby="capabilities-title">
-          <FadeIn className="section-kicker"><p className="eyebrow">{t.capabilities.eyebrow}</p><span>05</span></FadeIn>
-          <FadeIn className="section-heading"><h2 id="capabilities-title">{t.capabilities.title}</h2></FadeIn>
-          <div className="capability-grid">
-            {t.capabilities.groups.map((group) => <FadeIn className="capability-group" key={group.title}><h3>{group.title}</h3><p>{group.description}</p><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul></FadeIn>)}
-          </div>
-        </section>
-
-        <section id="proof" className="section proof-section shell" aria-labelledby="proof-title">
-          <FadeIn className="section-kicker"><p className="eyebrow">{t.proof.eyebrow}</p><span>06</span></FadeIn>
-          <FadeIn className="section-heading"><h2 id="proof-title">{t.proof.title}</h2><p>{t.proof.intro}</p></FadeIn>
-          <FadeIn><TestimonialCarousel testimonials={t.proof.quotes} locale={locale} /></FadeIn>
-        </section>
-
-        <section id="contact" className="contact-section" aria-labelledby="contact-title">
-          <FadeIn className="shell contact-inner">
-            <p className="eyebrow">{t.contact.eyebrow}</p>
-            <h2 id="contact-title">{t.contact.title}</h2>
-            <p>{t.contact.body}</p>
-            <div className="button-row">
-              <a className="button button-inverse" href={`mailto:${profile.email}`}><Mail aria-hidden="true" />{t.contact.email}</a>
-              <a className="text-link" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight aria-hidden="true" /></a>
-              <a className="text-link" href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight aria-hidden="true" /></a>
+        <section className="trace">
+          <div className="shell section">
+            <h2>{t.investigation}</h2>
+            <ol>
+              {t.chain.map(([name, signal]) => (
+                <li key={name}>
+                  <strong>{name}</strong>
+                  <span>{signal}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="phases">
+              {t.phases.map((p) => (
+                <div key={p.title}>
+                  <h3>{p.title}</h3>
+                  <p>{p.description}</p>
+                </div>
+              ))}
             </div>
-          </FadeIn>
+          </div>
+        </section>
+        <section id="capabilities" className="shell section">
+          <h2>{t.technologies}</h2>
+          <div className="stack">
+            {stack.map((group, i) => (
+              <div key={t.groups[i]}>
+                <h3>{t.groups[i]}</h3>
+                <ul>
+                  {group.map(([name, icon]) => (
+                    <li key={name}>
+                      <Image src={`/marks/${icon}.svg`} width={21} height={21} alt="" />
+                      {name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="ai">
+            <h3>
+              <MonitorCheck />
+              {t.ai}
+            </h3>
+            <p>{t.aiDescription}</p>
+          </div>
+        </section>
+        <section id="proof" className="shell section">
+          <h2>{t.proof}</h2>
+          <TestimonialCarousel testimonials={t.quotes} labels={t.carousel} />
+        </section>
+        <section id="contact" className="dark">
+          <div className="shell section">
+            <h2>{t.contact.title}</h2>
+            <p>{t.contact.body}</p>
+            <div className="actions">
+              <a className="primary" href={`mailto:${profile.email}`}>
+                <Mail />
+                {t.contact.email}
+              </a>
+              <Social />
+              {resume}
+            </div>
+            <CopyEmail labels={t.contact} />
+          </div>
         </section>
       </main>
-
-      <footer><div className="shell footer-inner"><p>© {new Date().getFullYear()} {profile.name}</p><p>{t.footer}</p><a href="#main">{locale === "pt" ? "Voltar ao topo" : "Back to top"} ↑</a></div></footer>
+      <footer lang={locale} className="dark">
+        <div className="shell">
+          <span>
+            © {new Date().getFullYear()} {profile.name}
+          </span>
+          <a href="#main">{t.top} ↑</a>
+        </div>
+      </footer>
     </>
   );
 }

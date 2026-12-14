@@ -47,3 +47,11 @@ Date: 2026-08-19
 - The career-list screenshot identifying the current employer was removed.
 - Typecheck, lint and production build passed.
 - Root, PT and EN exports retain three professional company entries.
+
+## 2026-12-14 — Portfolio redesign
+
+- TypeScript, ESLint and Next.js static build passed. Checked canonical URLs, language alternates, social metadata, Person schema, sitemap and the anonymous current role in the exported pages.
+- Chromium rendered PT and EN without horizontal overflow at 320, 375, 390, 430, 768, 1024, 1440 and 1920 px. Axe reported no violations at 390 or 1440 px in either language. This automated check does not establish full WCAG compliance.
+- Tested keyboard focus, opening and dismissing the menu, anchor navigation, language switching, copy and recommendation controls. Verified content visibility with reduced motion and with JavaScript disabled.
+- Both public PDF summaries have one page. Refresh them when role information changes.
+- Updated desktop and mobile captures from the local export. No publication performed.

@@ -38,13 +38,13 @@ Confidential details are abstracted. Security is described only as identificatio
 
 ## Project review
 
-- Current engineering work: KEEP as the basis of the current-focus summary and selected engineering cases, without visually ranking the company above the rest of the career.
+- Current engineering work: KEEP as the basis of the anonymous current role and selected engineering cases, without visually ranking the company above the rest of the career.
 - Sandbox Environment: KEEP as a flagship case.
 - Deployment Pipeline: KEEP as a flagship case.
 - Production Troubleshooting: KEEP as a capability case.
 - Engineering Automation with Claude Code: KEEP as a differentiator.
 - Financial integrations: mention inside scope, not as an unsupported standalone case.
-- Mosyle, SolarMarket and Control 361: KEEP with equal visual weight in the professional experience sequence. Each receives context, applied contribution, technology scope and an external link. Selected current engineering work remains a separate section.
+- Mosyle, SolarMarket and Control 361: KEEP with equal visual weight in the professional experience sequence. Each receives context, applied contribution, technology scope and an external link. Current work appears in a separate anonymous row.
 - Academic/basic public projects: MOVE TO LABS or REMOVE; not shown on the landing page.
 
 ## Employer privacy

@@ -1,5 +1,11 @@
-import { PortfolioPage } from "@/components/portfolio-page";
+import LocalePage, { generateMetadata as localizedMetadata } from "./[locale]/page";
+
+const portuguese = { params: Promise.resolve({ locale: "pt" }) };
+
+export function generateMetadata() {
+  return localizedMetadata(portuguese);
+}
 
 export default function Home() {
-  return <PortfolioPage locale="pt" />;
+  return LocalePage(portuguese);
 }
