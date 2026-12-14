@@ -15,6 +15,7 @@ import {
   Linkedin,
   ListChecks,
   Mail,
+  MessageCircle,
   MonitorCheck,
   ScanSearch,
   Server,
@@ -25,6 +26,7 @@ import {
 import { MobileMenu, CopyEmail } from "@/components/common/actions";
 import { TestimonialCarousel } from "@/components/sections/testimonial-carousel";
 import { content, profile, stack, type Locale, type PortfolioContent } from "@/lib/content";
+import { whatsappUrl } from "@/lib/utils";
 
 const icons = {
   sandbox: [CodeXml, Boxes, ShieldCheck],
@@ -260,6 +262,10 @@ export function PortfolioPage({ locale }: { locale: Locale }) {
               <a className="primary" href={`mailto:${profile.email}`}>
                 <Mail />
                 {t.contact.email}
+              </a>
+              <a href={whatsappUrl()} target="_blank" rel="noreferrer">
+                <MessageCircle aria-hidden />
+                WhatsApp
               </a>
               <Social />
               {resume}
